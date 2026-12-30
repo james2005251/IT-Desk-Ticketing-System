@@ -26,7 +26,41 @@ public class Ticket {
         
         this.status = ticketStatus.OPEN;
         this.assignedTechnician = "Unassigned";
-        this.dateCreated = localDateTime.now();
+        this.dateCreated = LocalDateTime.now();
+    }
+    public int getId(){
+        return id;
+    }
+    public String getEmployeeName(){
+        return employeeName;
+    }
+    public String getSubject(){
+        return subject;
+    }
+    public String getDescription(){
+        return description;
+    }
+    public ticketPriority getPriority(){
+        return priority;
+    }
+    public ticketStatus getStatus(){
+        return status;
+    }
+    public String getAssignedTechnician(){
+        return assignedTechnician;
+    }
+    public LocalDateTime getDateCreated(){
+        return dateCreated;
+    }
 
+    //Setters
+    public void setStatus(ticketStatus status){
+        this.status = status;
+    }
+    public void setPriority(ticketPriority priority){
+        this.priority = priority;
+    }
+    public void setAssignedTechnician(String technician){
+        this.assignedTechnician = technician;
     }
 }

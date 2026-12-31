@@ -1,6 +1,6 @@
 package com.deskflow.model;
 
-public enum ticketPriority {
+public enum TicketPriority {
     LOW,
     MEDIUM,
     HIGH,

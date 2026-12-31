@@ -4,26 +4,27 @@ package com.deskflow.service;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.deskflow.model.ticket;
-import com.deskflow.model.ticketPriority;
+import com.deskflow.model.Ticket;
+import com.deskflow.model.TicketPriority;
+import com.deskflow.model.TicketStatus;
 
-public class ticketService {
+public class TicketService {
 
     // Stores all tickets
-    private final List<ticket> tickets = new ArrayList<>();
+    private final List<Ticket> tickets = new ArrayList<>();
 
     // Keeps track of the next ticket ID
     private int nextTicketId = 1;
 
     // Creates a new ticket
-    public ticket createTicket(
+    public Ticket createTicket(
             String employeeName,
             String employeeEmail,
             String subject,
             String description,
-            ticketPriority priority) {
+            TicketPriority priority) {
 
-        ticket ticket = new ticket(
+        Ticket ticket = new Ticket(
                 nextTicketId,
                 employeeName,
                 employeeEmail,
@@ -40,14 +41,14 @@ public class ticketService {
     }
 
     // Returns all tickets
-    public List<ticket> getAllTickets() {
+    public List<Ticket> getAllTickets() {
         return List.copyOf(tickets);
     }
 
     // Finds a ticket using its ID
-    public ticket getTicketById(int id) {
+    public Ticket getTicketById(int id) {
 
-        for (ticket ticket : tickets) {
+        for (Ticket ticket : tickets) {
 
             if (ticket.getId() == id) {
                 return ticket;
@@ -56,4 +57,29 @@ public class ticketService {
 
         return null;
     }
+
+    //Changes the status of a ticket
+    public boolean updateTicketStatus(int id, TicketStatus newStatus){
+        Ticket ticket = getTicketById(id);
+
+        if (ticket == null){
+            return false;
+        }
+
+        ticket.setStatus(newStatus);
+        return true;
+    }
+
+    //Can change the assigned tech on a laptop
+    public boolean assignTechnician(int id, String technician){
+        Ticket ticket = getTicketById(id);
+
+        if (ticket == null) {
+            return false;
+        }
+
+        ticket.setAssignedTechnician(technician);
+        return true;
+    }
+
 }

@@ -1,6 +1,6 @@
 package com.deskflow.model;
 
-public enum ticketStatus {
+public enum TicketStatus {
     OPEN,
     IN_PROGRESS,
     RESOLVED,

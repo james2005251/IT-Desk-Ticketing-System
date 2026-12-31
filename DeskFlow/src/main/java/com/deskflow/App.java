@@ -1,15 +1,16 @@
 package com.deskflow;
 
 
-import com.deskflow.model.ticket;
-import com.deskflow.model.ticketPriority;
-import com.deskflow.service.ticketService;
+import com.deskflow.model.Ticket;
+import com.deskflow.model.TicketPriority;
+import com.deskflow.model.TicketStatus;
+import com.deskflow.service.TicketService;
 
 public class App {
 
     public static void main(String[] args) {
 
-        ticketService ticketService = new ticketService();
+        TicketService ticketService = new TicketService();
 
         // Create first ticket
         ticketService.createTicket(
@@ -17,7 +18,7 @@ public class App {
                 "john@email.com",
                 "Laptop won't connect to Wi-Fi",
                 "Employee cannot connect to the office network.",
-                ticketPriority.HIGH
+                TicketPriority.HIGH
         );
 
         // Create second ticket
@@ -26,11 +27,11 @@ public class App {
                 "sarah@email.com",
                 "Printer not working",
                 "Printer is showing an error message.",
-                ticketPriority.MEDIUM
+                TicketPriority.MEDIUM
         );
 
         // Display all tickets
-        for (ticket ticket : ticketService.getAllTickets()) {
+        for (Ticket ticket : ticketService.getAllTickets()) {
 
             System.out.println("----------------------------");
             System.out.println("Ticket ID: " + ticket.getId());
@@ -39,5 +40,12 @@ public class App {
             System.out.println("Priority: " + ticket.getPriority());
             System.out.println("Status: " + ticket.getStatus());
         }
+
+        ticketService.updateTicketStatus(1, TicketStatus.IN_PROGRESS);
+        ticketService.assignTechnician(1, "James");
+        
+
+        System.out.println("Technician: " + Ticket.getAssignedTechnician());
+        System.out.println("Created: " + Ticket.getDateCreated());
     }
 }

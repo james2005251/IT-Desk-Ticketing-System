@@ -2,7 +2,7 @@ package com.deskflow.model;
 
 import java.time.LocalDateTime;
 
-public class ticket {
+public class Ticket {
 
     private int id;
     private String employeeName;
@@ -10,16 +10,16 @@ public class ticket {
     private String subject;
     private String description;
 
-    private transient ticketPriority priority;
-    private ticketStatus status;
+    private transient TicketPriority priority;
+    private TicketStatus status;
 
     private String assignedTechnician;
     private LocalDateTime dateCreated;
 
     // Constructor
-    public ticket(int id, String employeeName,
+    public Ticket(int id, String employeeName,
                   String employeeEmail, String subject,
-                  String description, ticketPriority priority) {
+                  String description, TicketPriority priority) {
 
         this.id = id;
         this.employeeName = employeeName;
@@ -28,7 +28,7 @@ public class ticket {
         this.description = description;
         this.priority = priority;
 
-        this.status = ticketStatus.OPEN;
+        this.status = TicketStatus.OPEN;
         this.assignedTechnician = "Unassigned";
         this.dateCreated = LocalDateTime.now();
     }
@@ -54,11 +54,11 @@ public class ticket {
         return description;
     }
 
-    public ticketPriority getPriority() {
+    public TicketPriority getPriority() {
         return priority;
     }
 
-    public ticketStatus getStatus() {
+    public TicketStatus getStatus() {
         return status;
     }
 
@@ -71,11 +71,11 @@ public class ticket {
     }
 
     // Setters
-    public void setStatus(ticketStatus status) {
+    public void setStatus(TicketStatus status) {
         this.status = status;
     }
 
-    public void setPriority(ticketPriority priority) {
+    public void setPriority(TicketPriority priority) {
         this.priority = priority;
     }
 

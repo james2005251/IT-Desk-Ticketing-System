@@ -29,7 +29,10 @@ public class App {
                 "Printer is showing an error message.",
                 TicketPriority.MEDIUM
         );
-
+        
+        ticketService.updateTicketStatus(1, TicketStatus.IN_PROGRESS);
+        ticketService.assignTechnician(1, "James");
+        
         // Display all tickets
         for (Ticket ticket : ticketService.getAllTickets()) {
 
@@ -39,13 +42,7 @@ public class App {
             System.out.println("Subject: " + ticket.getSubject());
             System.out.println("Priority: " + ticket.getPriority());
             System.out.println("Status: " + ticket.getStatus());
-        }
 
-        ticketService.updateTicketStatus(1, TicketStatus.IN_PROGRESS);
-        ticketService.assignTechnician(1, "James");
-        
-
-        System.out.println("Technician: " + Ticket.getAssignedTechnician());
-        System.out.println("Created: " + Ticket.getDateCreated());
     }
+}
 }

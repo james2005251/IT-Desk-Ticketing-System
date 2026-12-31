@@ -1,6 +1,5 @@
 C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\App.java
-C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\ticket.java
-C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\ticketPriority.java
-C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\ticketService.java
-C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\ticketStatus.java
-C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\service\ticketService.java
+C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\Ticket.java
+C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\TicketPriority.java
+C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\model\TicketStatus.java
+C:\Users\JC\OneDrive - Wright State University\Documents\Git Repo's\IT-Desk-Ticketing-System\DeskFlow\src\main\java\com\deskflow\service\TicketService.java

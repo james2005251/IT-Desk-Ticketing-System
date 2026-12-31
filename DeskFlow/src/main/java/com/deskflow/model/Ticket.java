@@ -2,65 +2,84 @@ package com.deskflow.model;
 
 import java.time.LocalDateTime;
 
-public class Ticket {
-    
+public class ticket {
+
     private int id;
     private String employeeName;
     private String employeeEmail;
     private String subject;
     private String description;
 
-    private ticketPriority priority;
+    private transient ticketPriority priority;
     private ticketStatus status;
 
     private String assignedTechnician;
     private LocalDateTime dateCreated;
 
-    public Ticket(int id, String employeeName, String employeeEmail, String subject, String description, ticketPriority priority){
+    // Constructor
+    public ticket(int id, String employeeName,
+                  String employeeEmail, String subject,
+                  String description, ticketPriority priority) {
+
         this.id = id;
         this.employeeName = employeeName;
         this.employeeEmail = employeeEmail;
         this.subject = subject;
         this.description = description;
         this.priority = priority;
-        
+
         this.status = ticketStatus.OPEN;
         this.assignedTechnician = "Unassigned";
         this.dateCreated = LocalDateTime.now();
     }
-    public int getId(){
+
+    // Getters
+    public int getId() {
         return id;
     }
-    public String getEmployeeName(){
+
+    public String getEmployeeName() {
         return employeeName;
     }
-    public String getSubject(){
+
+    public String getEmployeeEmail() {
+        return employeeEmail;
+    }
+
+    public String getSubject() {
         return subject;
     }
-    public String getDescription(){
+
+    public String getDescription() {
         return description;
     }
-    public ticketPriority getPriority(){
+
+    public ticketPriority getPriority() {
         return priority;
     }
-    public ticketStatus getStatus(){
+
+    public ticketStatus getStatus() {
         return status;
     }
-    public String getAssignedTechnician(){
+
+    public String getAssignedTechnician() {
         return assignedTechnician;
     }
-    public LocalDateTime getDateCreated(){
+
+    public LocalDateTime getDateCreated() {
         return dateCreated;
     }
 
-    //Setters
-    public void setStatus(ticketStatus status){
+    // Setters
+    public void setStatus(ticketStatus status) {
         this.status = status;
     }
-    public void setPriority(ticketPriority priority){
+
+    public void setPriority(ticketPriority priority) {
         this.priority = priority;
     }
-    public void setAssignedTechnician(String technician){
+
+    public void setAssignedTechnician(String technician) {
         this.assignedTechnician = technician;
     }
 }
